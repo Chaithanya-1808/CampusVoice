@@ -1,0 +1,13 @@
+{
+  "name": "campusvoice-auth",
+  "version": "1.0.0",
+  "description": "Split-screen authentication with Gmail OTP verification, password setup, login, and forgot password recovery",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "nodemailer": "^6.9.16"
+  }
+}

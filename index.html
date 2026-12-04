@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Split-Screen Login & SignUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Toast Notification Container for Form Feedback -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Main Authentication Card -->
+  <main class="container" id="container">
+    
+    <!-- Sign Up Form Container (Left on active / revealed on right) -->
+    <div class="form-container sign-up-container">
+      <form id="signUpForm" novalidate>
+        <h1 class="form-title">Create Account</h1>
+        
+        <!-- Social Login Icons -->
+        <div class="social-container" aria-label="Social login options">
+          <a href="#" class="social-btn" title="Sign up with Google" aria-label="Google">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign up with Facebook" aria-label="Facebook">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.5-.14-2.782-.14-2.84 0-4.718 1.73-4.718 4.88V9.5H7.5v4H10V22h4v-8.5z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign up with GitHub" aria-label="GitHub">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign up with LinkedIn" aria-label="LinkedIn">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91v-1.68z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <span class="form-subtitle">Sign up With Email & Password</span>
+
+        <!-- Name Input -->
+        <div class="input-group">
+          <input type="text" id="signUpName" placeholder="Enter Name" autocomplete="name" required>
+          <span class="error-msg" id="signUpNameError"></span>
+        </div>
+
+        <!-- Email Input -->
+        <div class="input-group">
+          <input type="email" id="signUpEmail" placeholder="Enter E-mail" autocomplete="email" required>
+          <span class="error-msg" id="signUpEmailError"></span>
+        </div>
+
+        <!-- Password Input with toggle -->
+        <div class="input-group password-group">
+          <input type="password" id="signUpPassword" placeholder="Enter Password" autocomplete="new-password" required>
+          <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="signUpPassword">
+            <svg class="eye-icon eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg class="eye-icon eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+          <span class="error-msg" id="signUpPasswordError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="signUpSubmitBtn">SIGN UP</button>
+        <p class="mobile-switch">Already have an account? <a href="#" id="mobileSignInBtn">Sign In</a></p>
+      </form>
+    </div>
+
+    <!-- Sign In Form Container (Left on default) -->
+    <div class="form-container sign-in-container">
+      <form id="signInForm" novalidate>
+        <h1 class="form-title">Sign In</h1>
+        
+        <!-- Social Login Icons -->
+        <div class="social-container" aria-label="Social login options">
+          <a href="#" class="social-btn" title="Sign in with Google" aria-label="Google">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign in with Facebook" aria-label="Facebook">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.5-.14-2.782-.14-2.84 0-4.718 1.73-4.718 4.88V9.5H7.5v4H10V22h4v-8.5z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign in with GitHub" aria-label="GitHub">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" title="Sign in with LinkedIn" aria-label="LinkedIn">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91v-1.68z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <span class="form-subtitle">Sign in With Email & Password</span>
+
+        <!-- Email Input -->
+        <div class="input-group">
+          <input type="email" id="signInEmail" placeholder="Enter E-mail" autocomplete="email" required>
+          <span class="error-msg" id="signInEmailError"></span>
+        </div>
+
+        <!-- Password Input with toggle -->
+        <div class="input-group password-group">
+          <input type="password" id="signInPassword" placeholder="Enter Password" autocomplete="current-password" required>
+          <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="signInPassword">
+            <svg class="eye-icon eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg class="eye-icon eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+          <span class="error-msg" id="signInPasswordError"></span>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <a href="#" class="forgot-link" id="forgotPasswordLink">Forget Password?</a>
+
+        <!-- Sign In Button -->
+        <button type="submit" class="btn btn-primary" id="signInSubmitBtn">SIGN IN</button>
+        <p class="mobile-switch">Don't have an account? <a href="#" id="mobileSignUpBtn">Sign Up</a></p>
+      </form>
+    </div>
+
+    <!-- Sliding Red Overlay Panel Container -->
+    <div class="overlay-container">
+      <div class="overlay">
+        <!-- Left Panel of Overlay (shown when Sign Up form is open) -->
+        <div class="overlay-panel overlay-left">
+          <h1 class="overlay-title">Welcome Back!</h1>
+          <p class="overlay-subtitle">To keep connected with us please login with your personal info</p>
+          <button type="button" class="btn btn-ghost" id="signInBtn">SIGN IN</button>
+        </div>
+        
+        <!-- Right Panel of Overlay (shown on initial Sign In screen) -->
+        <div class="overlay-panel overlay-right">
+          <h1 class="overlay-title">Hello World</h1>
+          <p class="overlay-subtitle">Sign up now and enjoy our site</p>
+          <button type="button" class="btn btn-ghost" id="signUpBtn">SIGN UP</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

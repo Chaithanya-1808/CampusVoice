@@ -1,0 +1,534 @@
+/* ==========================================================================
+   Animated Split-Screen Login & Signup Page
+   Pixel-perfect match to reference design
+   ========================================================================== */
+
+/* Design Tokens & CSS Variables */
+:root {
+  --bg-page: #191919;
+  --bg-card: #ffffff;
+  --bg-input: #ebeef1;
+  --bg-input-focus: #f3f5f8;
+  
+  --primary-red: #ff1018;
+  --dark-red: #d9000b;
+  --red-gradient: linear-gradient(135deg, #ff1018 0%, #d9000b 100%);
+  --white-gradient: linear-gradient(180deg, #ffffff 62%, #d2d5db 100%);
+  
+  --text-dark: #1e1e1e;
+  --text-muted: #7d828a;
+  --text-light: #ffffff;
+  --text-error: #e50914;
+  
+  --border-icon: #dce0e5;
+  --border-radius-card: 22px;
+  --border-radius-panel: 22px;
+  --border-radius-btn: 9px;
+  --border-radius-input: 9px;
+  --border-radius-icon: 8px;
+  
+  --transition-speed: 0.7s;
+  --transition-timing: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.6), 0 8px 18px rgba(0, 0, 0, 0.4);
+  --shadow-btn: 0 4px 16px rgba(217, 0, 11, 0.38);
+  --shadow-btn-hover: 0 6px 22px rgba(217, 0, 11, 0.52);
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  background: radial-gradient(circle at center, #232323 0%, #151515 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main Authentication Container Card */
+.container {
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  width: 780px;
+  max-width: 100%;
+  min-height: 490px;
+  transition: transform 0.3s ease;
+}
+
+/* Form Containers (Left & Right halves) */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.sign-in-container {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+  background: var(--white-gradient);
+}
+
+.sign-up-container {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+  background: var(--white-gradient);
+}
+
+/* When in right-panel-active mode (Sign Up displayed) */
+.container.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 1;
+}
+
+.container.right-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: showForm var(--transition-speed);
+}
+
+@keyframes showForm {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+/* Form Inner Layout */
+form {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 42px;
+  height: 100%;
+  text-align: center;
+}
+
+.form-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+/* Social Buttons */
+.social-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.social-btn {
+  border: 1px solid var(--border-icon);
+  border-radius: var(--border-radius-icon);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  color: #383c44;
+  background-color: #ffffff;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.social-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.social-btn:hover {
+  border-color: #a0a6b0;
+  color: var(--dark-red);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.social-btn:active {
+  transform: translateY(0);
+}
+
+/* Subtitle */
+.form-subtitle {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  letter-spacing: 0.1px;
+}
+
+/* Inputs & Form Groups */
+.input-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.input-group input {
+  background-color: var(--bg-input);
+  border: 1.5px solid transparent;
+  border-radius: var(--border-radius-input);
+  padding: 11px 16px;
+  width: 100%;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #9da3ad;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.input-group input:focus {
+  background-color: var(--bg-input-focus);
+  border-color: rgba(217, 0, 11, 0.4);
+  box-shadow: 0 0 0 3px rgba(217, 0, 11, 0.08);
+}
+
+.input-group.has-error input {
+  border-color: var(--text-error);
+  background-color: #fff6f6;
+}
+
+.error-msg {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-error);
+  margin-top: 3px;
+  margin-left: 4px;
+  min-height: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: all 0.2s ease;
+}
+
+.input-group.has-error .error-msg {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Password Toggle */
+.password-group {
+  position: relative;
+}
+
+.password-group input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #8c939e;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--text-dark);
+}
+
+.eye-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.eye-hide {
+  display: none;
+}
+
+.password-group.show-password .eye-show {
+  display: none;
+}
+
+.password-group.show-password .eye-hide {
+  display: block;
+}
+
+/* Forgot Password Link */
+.forgot-link {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: none;
+  margin-top: 2px;
+  margin-bottom: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  align-self: center;
+}
+
+.forgot-link:hover {
+  color: var(--dark-red);
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--border-radius-btn);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 11px 44px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  font-family: inherit;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  border: none;
+  background: var(--red-gradient);
+  color: var(--text-light);
+  box-shadow: var(--shadow-btn);
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Overlay Container (Red Sliding Panel) */
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius-card);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-speed) var(--transition-timing);
+  z-index: 100;
+}
+
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.overlay {
+  background: var(--red-gradient);
+  color: var(--text-light);
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform var(--transition-speed) var(--transition-timing);
+  border-radius: var(--border-radius-panel);
+}
+
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform var(--transition-speed) var(--transition-timing);
+}
+
+.overlay-left {
+  transform: translateX(-20%);
+}
+
+.container.right-panel-active .overlay-left {
+  transform: translateX(0);
+}
+
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-right {
+  transform: translateX(20%);
+}
+
+.overlay-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+.overlay-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 26px;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 260px;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1.8px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  background-color: #ffffff;
+  color: var(--dark-red);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn-ghost:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background-color: #262626;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  border-left: 4px solid var(--primary-red);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.toast.success {
+  border-left-color: #10b981;
+}
+
+.toast.error {
+  border-left-color: var(--primary-red);
+}
+
+.mobile-switch {
+  display: none;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+.mobile-switch a {
+  color: var(--dark-red);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mobile-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .mobile-switch {
+    display: block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 440px;
+    min-height: 520px;
+  }
+
+  .form-container,
+  .overlay-container {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Mobile Stack / Toggle Design */
+  .sign-in-container {
+    width: 100%;
+  }
+
+  .sign-up-container {
+    width: 100%;
+  }
+
+  .overlay-container {
+    display: none;
+  }
+
+  /* Mobile toggle switch at bottom of form */
+  .container.right-panel-active .sign-in-container {
+    display: none;
+  }
+
+  .container.right-panel-active .sign-up-container {
+    opacity: 1;
+    transform: none;
+    display: block;
+    z-index: 5;
+  }
+}
